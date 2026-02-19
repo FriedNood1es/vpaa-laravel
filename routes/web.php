@@ -1,0 +1,54 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', function () {
+    return redirect()->route('login');
+});
+
+// Legacy HTML redirects
+Route::get('/login.html', function () {
+    return redirect()->route('login');
+});
+Route::get('/index.html', function () {
+    return redirect()->route('dashboard');
+});
+
+Auth::routes();
+
+Route::get('/home', function () {
+    return redirect()->route('dashboard');
+});
+
+Route::get('/dashboard', function () {
+    $academicYear = request('academic_year', '2025-2026');
+    $gradingPhase = request('grading_phase', 'midterm');
+    return view('dashboard', compact('academicYear', 'gradingPhase'));
+})->middleware('auth')->name('dashboard');
+
+// Excel Upload Routes
+Route::prefix('upload-data')->middleware('auth')->group(function () {
+    Route::get('/', [App\Http\Controllers\DataUploadController::class, 'index'])->name('upload.index');
+    Route::post('/validate', [App\Http\Controllers\DataUploadController::class, 'validateExcel'])->name('upload.validate');
+    Route::post('/apply', [App\Http\Controllers\DataUploadController::class, 'apply'])->name('upload.apply');
+});
+
+Route::get('/performance', function () {
+    return view('performance');
+})->middleware('auth')->name('performance');
+
+Route::get('/course-analysis', function () {
+    return view('course-analysis');
+})->middleware('auth')->name('course-analysis');
+
+Route::get('/faculty-analysis', function () {
+    return view('faculty-analysis');
+})->middleware('auth')->name('faculty-analysis');
+
+Route::get('/reports', function () {
+    return view('reports');
+})->middleware('auth')->name('reports');
+
+Route::get('/administration', function () {
+    return view('administration');
+})->middleware('auth')->name('administration');

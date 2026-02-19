@@ -14,6 +14,15 @@
 <!-- Midterm Performance Summary Section -->
 <section class="midterm-section">
     <h2>Midterm Performance Summary — AY {{ $academicYear }} ({{ ucfirst($gradingPhase) }})</h2>
+    
+    <!-- PSA: Temporary Test Data -->
+    <div style="background: #fef3c7; border: 1px solid #f59e0b; border-radius: 6px; padding: 0.75rem; margin-bottom: 1rem; color: #92400e;">
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <i class="fas fa-exclamation-triangle" style="color: #f59e0b;"></i>
+            <strong>Note:</strong> The data below is temporary test data for demonstration purposes only.
+        </div>
+    </div>
+    
     @if($academicYear == '2025-2026' && $gradingPhase == 'midterm')
     <div class="midterm-table-wrapper">
         <table class="midterm-table">

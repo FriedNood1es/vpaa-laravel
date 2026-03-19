@@ -16,18 +16,6 @@
                 <img src="{{ asset('icons/logo.png') }}" alt="Holy Cross of Davao College" class="logo-img">
                 <span>Holy Cross of Davao College</span>
             </div>
-            <div class="semester-selector">
-                <select id="academic-year" onchange="updateDashboardFilters()">
-                    <option value="2025-2026" {{ request('academic_year', '2025-2026') == '2025-2026' ? 'selected' : '' }}>2025-2026</option>
-                    <option value="2024-2025" {{ request('academic_year') == '2024-2025' ? 'selected' : '' }}>2024-2025</option>
-                    <option value="2023-2024" {{ request('academic_year') == '2023-2024' ? 'selected' : '' }}>2023-2024</option>
-                    <option value="2022-2023" {{ request('academic_year') == '2022-2023' ? 'selected' : '' }}>2022-2023</option>
-                </select>
-                <select id="grading-phase" onchange="updateDashboardFilters()">
-                    <option value="midterm" {{ request('grading_phase', 'midterm') == 'midterm' ? 'selected' : '' }}>MIDTERM</option>
-                    <option value="final" {{ request('grading_phase') == 'final' ? 'selected' : '' }}>FINAL</option>
-                </select>
-            </div>
         </div>
         <div class="top-bar-right">
             <div class="user-profile">
@@ -123,14 +111,6 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="{{ asset('js/script.js') }}"></script>
-    <script>
-        function updateDashboardFilters() {
-            const academicYear = document.getElementById('academic-year').value;
-            const gradingPhase = document.getElementById('grading-phase').value;
-            window.location.href = `{{ route('dashboard') }}?academic_year=${academicYear}&grading_phase=${gradingPhase}`;
-        }
-    </script>
     @yield('scripts')
 </body>
 </html>

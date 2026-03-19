@@ -22,8 +22,9 @@ Route::get('/home', function () {
 
 Route::get('/dashboard', function () {
     $academicYear = request('academic_year', '2025-2026');
+    $semester = request('semester', '');
     $gradingPhase = request('grading_phase', 'midterm');
-    return view('dashboard', compact('academicYear', 'gradingPhase'));
+    return view('dashboard', compact('academicYear', 'semester', 'gradingPhase'));
 })->middleware('auth')->name('dashboard');
 
 // Excel Upload Routes

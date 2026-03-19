@@ -37,9 +37,19 @@ Route::get('/performance', function () {
     return view('performance');
 })->middleware('auth')->name('performance');
 
-Route::get('/course-analysis', function () {
-    return view('course-analysis');
-})->middleware('auth')->name('course-analysis');
+Route::get('/course-analysis', [App\Http\Controllers\CourseAnalysisController::class, 'index'])->middleware('auth')->name('course-analysis');
+
+// Course Analysis API Routes
+Route::prefix('api/course-analysis')->middleware('auth')->group(function () {
+    Route::post('/generate', [App\Http\Controllers\CourseAnalysisController::class, 'generate'])->name('course-analysis.generate');
+    Route::post('/generate-all', [App\Http\Controllers\CourseAnalysisController::class, 'generateAll'])->name('course-analysis.generate-all');
+    Route::get('/performance-data', [App\Http\Controllers\CourseAnalysisController::class, 'getPerformanceData'])->name('course-analysis.performance-data');
+    Route::get('/aggregated-data', [App\Http\Controllers\CourseAnalysisController::class, 'getAggregatedData'])->name('course-analysis.aggregated-data');
+    Route::get('/exam-stats', [App\Http\Controllers\CourseAnalysisController::class, 'getExamStats'])->name('course-analysis.exam-stats');
+    Route::get('/teacher-performance', [App\Http\Controllers\CourseAnalysisController::class, 'getTeacherPerformance'])->name('course-analysis.teacher-performance');
+    Route::get('/export', [App\Http\Controllers\CourseAnalysisController::class, 'export'])->name('course-analysis.export');
+    Route::get('/show/{subjectCourseId}', [App\Http\Controllers\CourseAnalysisController::class, 'show'])->name('course-analysis.show');
+});
 
 Route::get('/faculty-analysis', function () {
     return view('faculty-analysis');
